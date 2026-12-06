@@ -1,6 +1,6 @@
 # EFI-Ryzentosh
 
-OpenCore (v0.8.8) EFI for my Ryzentosh.
+OpenCore 1.0.7 EFI for my Ryzentosh, tested with macOS Ventura 13.7.8.
 
 <img width="698" height="463" alt="info" src="https://github.com/user-attachments/assets/ce76b42a-ce3f-4a94-b457-563f83e910e7" />
 
@@ -21,16 +21,16 @@ OpenCore (v0.8.8) EFI for my Ryzentosh.
 
 | Component | Version                |
 | :-------- | :------------------------- |
-| OpenCore | 0.8.8 |
-| Lilu.kext | 1.7.1 |
+| OpenCore | 1.0.7 |
+| Lilu.kext | 1.7.2 |
 | VirtualSMC.kext | 1.3.7 |
 | AMDRyzenCPUPowerManagement.kext | 0.7.2 |
-| AppleALC.kext | 1.9.6 |
+| AppleALC.kext | 1.9.7 |
 | AppleMCEReporterDisabler.kext | 1.2 |
 | LucyRTL8125Ethernet.kext | 1.2.2 |
 | RadeonSensor.kext | 0.3.1 |
 | RestrictEvents.kext | 1.1.6 |
-| SMCAMDProcessor.kext | 0.7.2 |
+| SMCAMDProcessor.kext | 1.0.1 |
 | SMCRadeonGPU.kext | 0.3.1 |
 | USBToolBox.kext | 1.1.1 |
 | UTBMap.kext | 1.1 |
@@ -38,7 +38,7 @@ OpenCore (v0.8.8) EFI for my Ryzentosh.
 
 ## What works and what doesn’t
 
-Everything works, but I couldn’t test deep sleep/hibernate (although the computer does go to sleep and wakes up normally).
+Normal sleep and wake work on macOS Ventura 13.7.8. Hibernation to disk is disabled. The computer woke shortly after entering sleep when the Edifier R19U speakers were connected over USB. For this setup, use their AUX input with a separate USB power supply.
 
 I used to have a real Mac Pro 5,1 (with two Xeon X5570 CPUs and 32 GB of DDR3 RAM, using the same AMD GPU and Wi-Fi/Bluetooth cards). Since that machine started shutting down randomly, I thought it was about time to replace it. At the time, I was inclined to get a PC (with the specs listed above) and use Linux exclusively. I did that, and later I found out that it was possible to build a Hackintosh with AMD CPUs.
 
@@ -49,10 +49,8 @@ Comparing performance from a user perspective, it feels like using a real Mac-on
 ## Notes
 
 1. If you decide to use the files in this repository, be aware that I am not responsible for any damage caused to your computer. Use them at your own risk. You should know what OpenCore is and how it works before messing with it. Reading the official documentation is strongly advised.
-2. If you decide to use the files in this repository, you must generate your own serial number and motherboard serial to populate the required PlatformInfo sections.
-3. There are still a few tweaks that could be done to make my Ryzentosh even more "perfect-ish":
-    * Make the PCIe Wi-Fi/Bluetooth adapter appear as internal in macOS. This requires working with USBToolBox. Since it already works as I need it to, I’m not dealing with this for now.
-    * Some DeviceProperties were inherited from the original repository. Since they are harmless, I’m leaving them as they are.
+2. Before using this EFI, generate your own SystemSerialNumber, MLB, SystemUUID, and ROM values and fill them in under `PlatformInfo → Generic` in `OC/config.plist`.
+3. The Bluetooth USB port is already marked as internal in `UTBMap.kext`. Some DeviceProperties were inherited from the original repository.
 4. My PC case is certainly different from yours (I use a Cooler Master 301 Lite), so you will need to remap the USB ports if you want to use the front USB ports on your case.
 
 December 2025.
