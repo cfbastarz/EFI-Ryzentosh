@@ -2,7 +2,7 @@
 
 OpenCore 1.0.7 EFI for my Ryzentosh, tested with macOS Ventura 13.7.8.
 
-<img width="698" height="463" alt="info" src="https://github.com/user-attachments/assets/ce76b42a-ce3f-4a94-b457-563f83e910e7" />
+<img width="392" alt="About This Mac on the Ryzentosh with macOS Ventura 13.7.8" src="./screenshot.png" />
 
 ## Specs
 
